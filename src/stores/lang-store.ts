@@ -1,0 +1,201 @@
+'use client';
+
+import { create } from 'zustand';
+import { persist } from 'zustand/middleware';
+
+export type Lang = 'ko' | 'en' | 'fil';
+
+const translations: Record<Lang, Record<string, string>> = {
+  ko: {
+    // Sidebar
+    'nav.dashboard': '대시보드',
+    'nav.buildings': '건물 관리',
+    'nav.units': '호실 관리',
+    'nav.leases': '임대차 관리',
+    'nav.payments': '납부 관리',
+    'nav.notices': '공지사항',
+    'nav.inspections': '안전 점검',
+    'nav.maintenance': '유지보수',
+    'nav.parking': '주차 관리',
+    'nav.ai': 'AI 분석',
+    'nav.reports': '보고서',
+    'nav.audit': '감사 추적',
+    'nav.settings': '설정',
+    // Header
+    'header.title': 'Aperito Tower Management',
+    'header.logout': '로그아웃',
+    // Dashboard
+    'dash.title': '대시보드',
+    'dash.subtitle': 'Aperito Tower 76세대 · 25층 임대 현황 요약',
+    'dash.totalUnits': '총 호실',
+    'dash.occupancy': '입주율',
+    'dash.revenue': '월 수입 (임대+관리)',
+    'dash.expiring': '만기 임박',
+    'dash.inspectionOverdue': '안전 점검 미완료',
+    'dash.emergency': '비상 알림',
+    'dash.occupied': '입주',
+    'dash.vacant': '공실',
+    'dash.units': '세대',
+    'dash.within30': '30일 이내 만기',
+    'dash.monthlyVisit': '월간 방문 점검 필요',
+    'dash.utilityZero': '유틸리티 사용량 0',
+    'dash.floorOccupancy': '층별 입주 현황 (76세대 · 2F 로비 제외)',
+    'dash.expiringLeases': '만기 임박 계약 (30일 이내)',
+    'dash.recentPayments': '최근 납부 내역',
+    'dash.unit': '호실',
+    'dash.tenant': '임차인',
+    'dash.payDate': '납부일',
+    'dash.method': '방법',
+    'dash.amountPHP': '금액 (PHP)',
+    'dash.amountKRW': '금액 (KRW)',
+    'dash.status': '상태',
+    'dash.paid': '완료',
+    'dash.overdue': '연체',
+    'dash.pending': '대기',
+    // Common
+    'common.login': '로그인',
+    'common.save': '저장',
+    'common.cancel': '취소',
+    'common.edit': '편집',
+    'common.delete': '삭제',
+    'common.create': '등록',
+    'common.search': '검색...',
+    'common.allFloors': '전체 층',
+    'common.allStatus': '전체 상태',
+    'common.total': '총',
+  },
+  en: {
+    'nav.dashboard': 'Dashboard',
+    'nav.buildings': 'Buildings',
+    'nav.units': 'Units',
+    'nav.leases': 'Leases',
+    'nav.payments': 'Payments',
+    'nav.notices': 'Notices',
+    'nav.inspections': 'Inspections',
+    'nav.maintenance': 'Maintenance',
+    'nav.parking': 'Parking',
+    'nav.ai': 'AI Analytics',
+    'nav.reports': 'Reports',
+    'nav.audit': 'Audit Trail',
+    'nav.settings': 'Settings',
+    'header.title': 'Aperito Tower Management',
+    'header.logout': 'Logout',
+    'dash.title': 'Dashboard',
+    'dash.subtitle': 'Aperito Tower 76 units · 25F rental overview',
+    'dash.totalUnits': 'Total Units',
+    'dash.occupancy': 'Occupancy',
+    'dash.revenue': 'Monthly Revenue',
+    'dash.expiring': 'Expiring Soon',
+    'dash.inspectionOverdue': 'Inspection Overdue',
+    'dash.emergency': 'Emergency',
+    'dash.occupied': 'Occupied',
+    'dash.vacant': 'Vacant',
+    'dash.units': 'units',
+    'dash.within30': 'Within 30 days',
+    'dash.monthlyVisit': 'Monthly visit needed',
+    'dash.utilityZero': 'Utility usage 0',
+    'dash.floorOccupancy': 'Floor Occupancy (76 units · excl. 2F lobby)',
+    'dash.expiringLeases': 'Expiring Leases (within 30 days)',
+    'dash.recentPayments': 'Recent Payments',
+    'dash.unit': 'Unit',
+    'dash.tenant': 'Tenant',
+    'dash.payDate': 'Paid',
+    'dash.method': 'Method',
+    'dash.amountPHP': 'Amount (PHP)',
+    'dash.amountKRW': 'Amount (KRW)',
+    'dash.status': 'Status',
+    'dash.paid': 'Paid',
+    'dash.overdue': 'Overdue',
+    'dash.pending': 'Pending',
+    'common.login': 'Login',
+    'common.save': 'Save',
+    'common.cancel': 'Cancel',
+    'common.edit': 'Edit',
+    'common.delete': 'Delete',
+    'common.create': 'Create',
+    'common.search': 'Search...',
+    'common.allFloors': 'All Floors',
+    'common.allStatus': 'All Status',
+    'common.total': 'Total',
+  },
+  fil: {
+    'nav.dashboard': 'Dashboard',
+    'nav.buildings': 'Mga Gusali',
+    'nav.units': 'Mga Unit',
+    'nav.leases': 'Mga Kontrata',
+    'nav.payments': 'Mga Bayad',
+    'nav.notices': 'Mga Abiso',
+    'nav.inspections': 'Inspeksyon',
+    'nav.maintenance': 'Maintenance',
+    'nav.parking': 'Parking',
+    'nav.ai': 'AI Analytics',
+    'nav.reports': 'Mga Ulat',
+    'nav.audit': 'Audit Trail',
+    'nav.settings': 'Settings',
+    'header.title': 'Aperito Tower Management',
+    'header.logout': 'Mag-logout',
+    'dash.title': 'Dashboard',
+    'dash.subtitle': 'Aperito Tower 76 units · 25F buod ng paupa',
+    'dash.totalUnits': 'Kabuuang Unit',
+    'dash.occupancy': 'Occupancy',
+    'dash.revenue': 'Buwanang Kita',
+    'dash.expiring': 'Malapit Mag-expire',
+    'dash.inspectionOverdue': 'Overdue Inspeksyon',
+    'dash.emergency': 'Emergency',
+    'dash.occupied': 'May nakatira',
+    'dash.vacant': 'Bakante',
+    'dash.units': 'units',
+    'dash.within30': 'Sa loob ng 30 araw',
+    'dash.monthlyVisit': 'Kailangan ng buwanang bisita',
+    'dash.utilityZero': 'Utility usage 0',
+    'dash.floorOccupancy': 'Occupancy sa bawat palapag (76 units)',
+    'dash.expiringLeases': 'Mga kontratang malapit mag-expire (30 araw)',
+    'dash.recentPayments': 'Mga Kamakailang Bayad',
+    'dash.unit': 'Unit',
+    'dash.tenant': 'Nangungupahan',
+    'dash.payDate': 'Petsa',
+    'dash.method': 'Paraan',
+    'dash.amountPHP': 'Halaga (PHP)',
+    'dash.amountKRW': 'Halaga (KRW)',
+    'dash.status': 'Status',
+    'dash.paid': 'Bayad na',
+    'dash.overdue': 'Overdue',
+    'dash.pending': 'Pending',
+    'common.login': 'Mag-login',
+    'common.save': 'I-save',
+    'common.cancel': 'Kanselahin',
+    'common.edit': 'I-edit',
+    'common.delete': 'Tanggalin',
+    'common.create': 'Gumawa',
+    'common.search': 'Maghanap...',
+    'common.allFloors': 'Lahat ng Palapag',
+    'common.allStatus': 'Lahat ng Status',
+    'common.total': 'Kabuuan',
+  },
+};
+
+interface LangState {
+  lang: Lang;
+  setLang: (lang: Lang) => void;
+}
+
+export const useLangStore = create<LangState>()(
+  persist(
+    (set) => ({
+      lang: 'ko',
+      setLang: (lang) => set({ lang }),
+    }),
+    { name: 'smart-k-lang' }
+  )
+);
+
+// 순수 번역 함수 (store 밖)
+export function translate(lang: Lang, key: string): string {
+  return translations[lang]?.[key] || translations['ko']?.[key] || key;
+}
+
+// 커스텀 훅: lang을 구독하므로 lang 변경 시 리렌더 발생
+export function useT() {
+  const lang = useLangStore(s => s.lang);
+  return (key: string) => translate(lang, key);
+}
