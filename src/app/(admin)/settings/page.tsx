@@ -9,12 +9,12 @@ import { ConfirmDialog } from '@/components/ui/dialog';
 
 export default function SettingsPage() {
   const user = useAuthStore(s => s.user);
-  const resetToSeed = useAppStore(s => s.resetToSeed);
+  const refresh = useAppStore(s => s.refresh);
   const [showReset, setShowReset] = useState(false);
 
   function handleReset() {
-    resetToSeed();
-    toast('success', '모든 데이터가 초기 상태로 복원되었습니다.');
+    refresh();
+    toast('success', 'Supabase에서 데이터를 다시 로드했습니다.');
   }
 
   return (
